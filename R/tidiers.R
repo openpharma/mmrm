@@ -92,7 +92,6 @@ augment.mmrm <- function(
   if (is.null(newdata)) {
     model_rows <- rownames(stats::model.frame(x))
     newdata <- stats::get_all_vars(x, data = x$data)
-    newdata <- newdata[rownames(newdata) %in% model_rows, , drop = FALSE]
     resid_df <- data.frame(
       .rownames = model_rows,
       .resid = unname(residuals(x, type = type.residuals))

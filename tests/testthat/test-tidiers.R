@@ -239,6 +239,17 @@ test_that("augment preserves input order when evaluating order-dependent terms",
   expect_equal(result$.resid, input$FEV1 - result$.fitted)
 })
 
+test_that("augment keeps ranks from the fitting data when responses are missing", {
+  object <- mmrm(FEV1 ~ rank(FEV1_BL) + ARMCD * AVISIT + ar1(AVISIT | USUBJID), data = fev_data)
+  expected_fitted <- fitted(object)
+  names(expected_fitted) <- rownames(model.frame(object))
+
+  result <- augment(object)
+
+  expect_equal(result$.fitted, unname(expected_fitted[as.character(result$.rownames)]))
+  expect_equal(result$.resid, result$FEV1 - result$.fitted)
+})
+
 # h_tbl_confint_terms ----
 
 test_that("h_tbl_confint_terms works as expected", {

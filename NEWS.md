@@ -5,6 +5,7 @@
 - `anova.mmrm()` likelihood ratio tests for three or more models now use the degrees of freedom difference of each compared pair. Previously, the differences were recycled out of phase, so p-values were wrong when consecutive models differed by different numbers of parameters.
 - `augment()` now uses the observations retained in the fitted model, avoiding failures caused by missing values in unrelated variables and keeping residuals aligned when the input rows are not sorted. (#585)
 - `predict()` now returns correct unconditional confidence intervals, using standard errors instead of variances and the right normal quantile. (#589)
+- `augment()` now evaluates predictions before selecting fitted observations, preserving data-dependent terms such as `rank()` when responses are missing. (#587)
 
 ### Miscellaneous
 
