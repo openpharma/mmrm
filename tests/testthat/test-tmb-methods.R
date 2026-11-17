@@ -259,6 +259,21 @@ test_that("predict will return on correct order", {
   )
 })
 
+test_that("predict returns normal confidence intervals with standard errors", {
+  newdata <- fev_data[c(7, 2, 9, 4), ]
+  cases <- list(list(get_mmrm_tmb(), ~RACE), list(get_mmrm_kr(), ~ARMCD))
+  for (case in cases) {
+    design <- stats::model.matrix(case[[2]], data = newdata)
+    fit <- drop(design %*% coef(case[[1]]))
+    se <- sqrt(rowSums((design %*% vcov(case[[1]])) * design))
+    for (level in c(0.8, 0.95)) {
+      z <- stats::qnorm((1 + level) / 2)
+      result <- predict(case[[1]], newdata, interval = "confidence", se.fit = TRUE, level = level)
+      expect_equal(result, cbind(fit = fit, se = se, lwr = fit - z * se, upr = fit + z * se))
+    }
+  }
+})
+
 test_that("predict will return NA if data contains NA in covariates", {
   new_order <- withr::with_seed(12345, sample(seq_len(nrow(fev_data))))
   fit <- get_mmrm()
