@@ -9,6 +9,11 @@
   freedom difference of each compared pair. Previously, the differences
   were recycled out of phase, so p-values were wrong when consecutive
   models differed by different numbers of parameters.
+- [`augment()`](https://generics.r-lib.org/reference/augment.html) now
+  uses the observations retained in the fitted model, avoiding failures
+  caused by missing values in unrelated variables and keeping residuals
+  aligned when the input rows are not sorted.
+  ([\#585](https://github.com/openpharma/mmrm/issues/585))
 
 #### Miscellaneous
 

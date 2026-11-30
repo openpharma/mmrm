@@ -544,7 +544,7 @@ implementations considered produce similar empirical biases, variances,
     #> [13] dplyr_1.2.1             clusterGeneration_1.3.8 MASS_7.3-66            
     #> 
     #> loaded via a namespace (and not attached):
-    #>  [1] gtable_0.3.6        TMB_1.9.25          xfun_0.62          
+    #>  [1] gtable_0.3.6        TMB_1.9.25          xfun_0.63          
     #>  [4] bslib_0.12.0        htmlwidgets_1.6.4   lattice_0.23-1     
     #>  [7] numDeriv_2016.8-1.1 vctrs_0.7.3         tools_4.6.1        
     #> [10] Rdpack_2.6.6        generics_0.1.4      sandwich_3.1-3     
