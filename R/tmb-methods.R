@@ -208,7 +208,7 @@ predict.mmrm_tmb <- function(
   if (ncol(res) == 1) {
     res <- res[, "fit"]
   }
-  return(res)
+  res
 }
 
 #' Get Prediction
