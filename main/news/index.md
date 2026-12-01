@@ -14,6 +14,10 @@
   caused by missing values in unrelated variables and keeping residuals
   aligned when the input rows are not sorted.
   ([\#585](https://github.com/openpharma/mmrm/issues/585))
+- [`predict()`](https://rdrr.io/r/stats/predict.html) now returns
+  correct unconditional confidence intervals, using standard errors
+  instead of variances and the right normal quantile.
+  ([\#589](https://github.com/openpharma/mmrm/issues/589))
 
 #### Miscellaneous
 

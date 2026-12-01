@@ -149,16 +149,16 @@ fit |> augment(interval = "confidence")
 #> # A tibble: 537 × 12
 #>    .rownames  FEV1 RACE         SEX   ARMCD AVISIT USUBJID .fitted .lower .upper
 #>        <dbl> <dbl> <fct>        <fct> <fct> <fct>  <fct>     <dbl>  <dbl>  <dbl>
-#>  1         2  40.0 Black or Af… Fema… TRT   VIS2   PT1        41.2   41.2   41.2
-#>  2         4  20.5 Black or Af… Fema… TRT   VIS4   PT1        52.1   52.0   52.2
-#>  3         6  31.5 Asian        Male  PBO   VIS2   PT2        35.6   35.6   35.7
-#>  4         7  36.9 Asian        Male  PBO   VIS3   PT2        41.1   41.1   41.1
-#>  5         8  48.8 Asian        Male  PBO   VIS4   PT2        45.8   45.7   45.9
-#>  6        10  36.0 Black or Af… Fema… PBO   VIS2   PT3        37.5   37.4   37.5
-#>  7        12  37.2 Black or Af… Fema… PBO   VIS4   PT3        47.7   47.6   47.8
-#>  8        13  33.9 Asian        Fema… TRT   VIS1   PT4        34.9   34.8   34.9
-#>  9        14  33.7 Asian        Fema… TRT   VIS2   PT4        39.7   39.6   39.7
-#> 10        16  54.5 Asian        Fema… TRT   VIS4   PT4        50.6   50.5   50.7
+#>  1         2  40.0 Black or Af… Fema… TRT   VIS2   PT1        41.2   39.7   42.7
+#>  2         4  20.5 Black or Af… Fema… TRT   VIS4   PT1        52.1   49.6   54.6
+#>  3         6  31.5 Asian        Male  PBO   VIS2   PT2        35.6   34.1   37.1
+#>  4         7  36.9 Asian        Male  PBO   VIS3   PT2        41.1   39.9   42.4
+#>  5         8  48.8 Asian        Male  PBO   VIS4   PT2        45.8   43.3   48.3
+#>  6        10  36.0 Black or Af… Fema… PBO   VIS2   PT3        37.5   36.0   38.9
+#>  7        12  37.2 Black or Af… Fema… PBO   VIS4   PT3        47.7   45.2   50.2
+#>  8        13  33.9 Asian        Fema… TRT   VIS1   PT4        34.9   33.2   36.6
+#>  9        14  33.7 Asian        Fema… TRT   VIS2   PT4        39.7   38.3   41.1
+#> 10        16  54.5 Asian        Fema… TRT   VIS4   PT4        50.6   48.1   53.0
 #> # ℹ 527 more rows
 #> # ℹ 2 more variables: .se.fit <dbl>, .resid <dbl>
 fit |> augment(type.residuals = "pearson")

@@ -218,7 +218,7 @@ mmrm_control(
 #>             gr1, con)
 #>     res
 #> }
-#> <bytecode: 0x5c4a58d6d0b8>
+#> <bytecode: 0x5a46b91597f0>
 #> <environment: namespace:stats>
 #> attr(,"args")
 #> attr(,"args")$control
@@ -253,7 +253,7 @@ mmrm_control(
 #>   )
 #>   rep(start_value, n_groups)
 #> }
-#> <bytecode: 0x5c4a59e5f508>
+#> <bytecode: 0x5a46ba13cae8>
 #> <environment: namespace:mmrm>
 #> 
 #> $accept_singular

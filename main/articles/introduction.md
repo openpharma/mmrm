@@ -240,7 +240,7 @@ Using `emp_start` as the starting value, `mmrm` will converge fast.
 `#>               time36               time52               time70 `\
 `#>          -11.4078895          -15.8040920          -22.5556525 `\
 `#>               time88              time104   trtTreatment:time2 `\
-`#>          -28.2068895          -33.6608067            6.0436315 `\
+`#>          -28.2068896          -33.6608068            6.0436315 `\
 `#>   trtTreatment:time6  trtTreatment:time12  trtTreatment:time24 `\
 `#>           27.3686373           49.4246568          107.3638489 `\
 `#>  trtTreatment:time36  trtTreatment:time52  trtTreatment:time70 `\
@@ -1000,16 +1000,16 @@ of residuals via the arguments:
 `#> ``# A tibble: 537 × 11`\
 `#>    .rownames  FEV1 RACE       ARMCD AVISIT USUBJID .fitted .lower .upper .se.fit`\
 `#>        ``<dbl>`` ``<dbl>`` ``<fct>``      ``<fct>`` ``<fct>``  ``<fct>``     ``<dbl>``  ``<dbl>``  ``<dbl>``   ``<dbl>`\
-`#> `` 1``         2  40.0 Black or … TRT   VIS2   PT1        41.1   41.0   41.1   0.515`\
-`#> `` 2``         4  20.5 Black or … TRT   VIS4   PT1        51.9   51.8   52.0   1.55 `\
-`#> `` 3``         6  31.5 Asian      PBO   VIS2   PT2        35.8   35.8   35.8   0.486`\
-`#> `` 4``         7  36.9 Asian      PBO   VIS3   PT2        41.3   41.3   41.3   0.325`\
-`#> `` 5``         8  48.8 Asian      PBO   VIS4   PT2        46.0   45.9   46.1   1.53 `\
-`#> `` 6``        10  36.0 Black or … PBO   VIS2   PT3        37.3   37.3   37.3   0.462`\
-`#> `` 7``        12  37.2 Black or … PBO   VIS4   PT3        47.5   47.4   47.6   1.51 `\
-`#> `` 8``        13  33.9 Asian      TRT   VIS1   PT4        34.7   34.7   34.8   0.709`\
-`#> `` 9``        14  33.7 Asian      TRT   VIS2   PT4        39.6   39.5   39.6   0.468`\
-`#> ``10``        16  54.5 Asian      TRT   VIS4   PT4        50.4   50.3   50.5   1.55 `\
+`#> `` 1``         2  40.0 Black or … TRT   VIS2   PT1        41.1   39.7   42.5   0.718`\
+`#> `` 2``         4  20.5 Black or … TRT   VIS4   PT1        51.9   49.5   54.4   1.25 `\
+`#> `` 3``         6  31.5 Asian      PBO   VIS2   PT2        35.8   34.4   37.2   0.697`\
+`#> `` 4``         7  36.9 Asian      PBO   VIS3   PT2        41.3   40.2   42.4   0.570`\
+`#> `` 5``         8  48.8 Asian      PBO   VIS4   PT2        46.0   43.6   48.4   1.24 `\
+`#> `` 6``        10  36.0 Black or … PBO   VIS2   PT3        37.3   36.0   38.6   0.680`\
+`#> `` 7``        12  37.2 Black or … PBO   VIS4   PT3        47.5   45.1   49.9   1.23 `\
+`#> `` 8``        13  33.9 Asian      TRT   VIS1   PT4        34.7   33.1   36.4   0.842`\
+`#> `` 9``        14  33.7 Asian      TRT   VIS2   PT4        39.6   38.2   40.9   0.684`\
+`#> ``10``        16  54.5 Asian      TRT   VIS4   PT4        50.4   48.0   52.9   1.24 `\
 `#> ``# ℹ 527 more rows`\
 `#> ``# ℹ 1 more variable: .resid <dbl>`
 
