@@ -250,6 +250,47 @@ test_that("augment keeps ranks from the fitting data when responses are missing"
   expect_equal(result$.resid, result$FEV1 - result$.fitted)
 })
 
+test_that("augment works when a visit has no responses", {
+  input <- fev_data
+  input$FEV1[input$AVISIT == "VIS1"] <- NA
+  object <- suppressMessages(
+    mmrm(FEV1 ~ poly(FEV1_BL, 2) + ARMCD * AVISIT + ar1(AVISIT | USUBJID), data = input)
+  )
+
+  result <- augment(object)
+
+  expect_equal(result$.resid, result$FEV1 - result$.fitted)
+})
+
+test_that("augment keeps data-dependent terms as fitted when rows are dropped", {
+  terms <- c(
+    "poly(FEV1_BL, 2)",
+    "scale(FEV1_BL)",
+    "cut(FEV1_BL, quantile(FEV1_BL, 0:4 / 4), include.lowest = TRUE)"
+  )
+  for (term in terms) {
+    f <- as.formula(paste("FEV1 ~", term, "+ ARMCD * AVISIT + ar1(AVISIT | USUBJID)"))
+    object <- mmrm(f, data = fev_data)
+
+    result <- augment(object, interval = "confidence")
+
+    expect_equal(result$.resid, result$FEV1 - result$.fitted, info = term)
+  }
+})
+
+test_that("augment returns confidence intervals for the fitted data", {
+  object <- get_mmrm()
+  fitted_data <- object$data[rownames(model.frame(object)), ]
+  expected <- predict(object, fitted_data, se.fit = TRUE, interval = "confidence", level = 0.9)
+
+  result <- augment(object, interval = "confidence", level = 0.9)
+
+  expect_equal(
+    unname(as.matrix(result[c(".fitted", ".se.fit", ".lower", ".upper")])),
+    unname(expected[as.character(result$.rownames), ])
+  )
+})
+
 # h_tbl_confint_terms ----
 
 test_that("h_tbl_confint_terms works as expected", {

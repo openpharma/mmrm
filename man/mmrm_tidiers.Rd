@@ -51,6 +51,8 @@ summary.
 \item \code{glance(mmrm)}: derives \code{glance} \code{tibble} from an \code{mmrm} object.
 
 \item \code{augment(mmrm)}: derives \code{augment} \code{tibble} from an \code{mmrm} object.
+Without \code{newdata}, fitted values and confidence limits come from the design
+matrix of the fit.
 
 }}
 \examples{

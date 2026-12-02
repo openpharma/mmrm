@@ -73,6 +73,8 @@ glance.mmrm <- function(x, ...) {
 }
 
 #' @describeIn mmrm_tidiers derives `augment` `tibble` from an `mmrm` object.
+#'   Without `newdata`, fitted values and confidence limits come from the design
+#'   matrix of the fit.
 #' @exportS3Method
 #' @examples
 #' # Applying augment method to return merged `tibble` of model data, fitted and residuals.
@@ -92,6 +94,7 @@ augment.mmrm <- function(
   if (is.null(newdata)) {
     model_rows <- rownames(stats::model.frame(x))
     newdata <- stats::get_all_vars(x, data = x$data)
+    newdata <- newdata[rownames(newdata) %in% model_rows, , drop = FALSE]
     resid_df <- data.frame(
       .rownames = model_rows,
       .resid = unname(residuals(x, type = type.residuals))
@@ -99,13 +102,36 @@ augment.mmrm <- function(
   }
   interval <- match.arg(interval)
 
-  tbl <- h_newdata_add_pred(
-    x,
-    newdata = newdata,
-    se_fit = se_fit,
-    interval = interval,
-    ...
-  )
+  dots <- list(...)
+  # Other arguments, such as `conditional`, are left to predict().
+  from_fit <- !is.null(resid_df) && interval != "prediction" &&
+    length(dots) == sum(names(dots) == "level")
+  if (from_fit) {
+    # predict() would rebuild terms such as rank() or poly() from these rows.
+    assert_false(se_fit && interval == "none")
+    level <- if (length(dots)) dots$level else 0.95
+    assert_number(level, lower = 0, upper = 1)
+    tbl <- h_df_to_tibble(newdata)
+    x_mat <- stats::model.matrix(x)[rownames(newdata), , drop = FALSE]
+    tbl$.fitted <- unname(drop(x_mat %*% component(x, "beta_est")))
+    if (interval == "confidence") {
+      se <- unname(sqrt(rowSums((x_mat %*% component(x, "beta_vcov")) * x_mat)))
+      half_width <- stats::qnorm((1 + level) / 2) * se
+      tbl$.lower <- tbl$.fitted - half_width
+      tbl$.upper <- tbl$.fitted + half_width
+      if (se_fit) {
+        tbl$.se.fit <- se
+      }
+    }
+  } else {
+    tbl <- h_newdata_add_pred(
+      x,
+      newdata = newdata,
+      se_fit = se_fit,
+      interval = interval,
+      ...
+    )
+  }
   if (!is.null(resid_df)) {
     tbl$.rownames <- rownames(newdata)
     tbl <- merge(tbl, resid_df, by = ".rownames")
