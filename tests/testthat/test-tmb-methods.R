@@ -1371,6 +1371,32 @@ test_that("simulate with conditional method works as expected for weighted model
   )
 })
 
+test_that("simulate uses fitted weights for original observations", {
+  object <- mmrm(
+    FEV1 ~ ARMCD * AVISIT + us(AVISIT | USUBJID),
+    data = fev_data,
+    weights = rep(4, nrow(fev_data))
+  )
+  newdata <- transform(fev_data, FEV1 = NA_real_)
+  set.seed(1)
+  sims <- simulate(object, nsim = 500, newdata = newdata)
+  i <- which(fev_data$AVISIT == "VIS1")[1]
+  expected <- sqrt(VarCorr(object)[1, 1] / 4)
+
+  expect_equal(sd(unlist(sims[i, ])), expected, tolerance = 0.1)
+})
+
+test_that("simulate works for rank-deficient models", {
+  object <- mmrm(
+    FEV1 ~ ARMCD + I(as.numeric(ARMCD)) + AVISIT + us(AVISIT | USUBJID),
+    data = fev_data
+  )
+
+  sims <- expect_no_error(simulate(object, nsim = 2))
+  expect_s3_class(sims, "data.frame")
+  expect_equal(dim(sims), c(nrow(fev_data), 2L))
+})
+
 test_that("simulate with marginal method works as expected for weighted models", {
   object <- get_mmrm_weighted()
   set.seed(535)

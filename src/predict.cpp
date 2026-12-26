@@ -11,6 +11,7 @@ using std::string;
 List predict(List mmrm_data, NumericVector theta, NumericVector beta, NumericMatrix beta_vcov) {
   NumericMatrix x = mmrm_data["x_matrix"];
   NumericVector y = mmrm_data["y_vector"];
+  NumericVector weights = mmrm_data["weights_vector"];
   LogicalVector y_na = is_na(y);
   LogicalVector y_vd = ! y_na;
   IntegerVector subject_zero_inds = mmrm_data["subject_zero_inds"];
@@ -69,6 +70,13 @@ List predict(List mmrm_data, NumericVector theta, NumericVector beta, NumericMat
     // Subject_group starts with 1.
     int subject_group_i = subject_groups(i) - 1;
     matrix<double> sigma_full = chols_group.cache[subject_group_i]->get_sigma(visit_std, dist_i);
+    for (int row = 0; row < n_visits_i; row++) {
+      for (int col = 0; col < n_visits_i; col++) {
+        sigma_full(row, col) /= sqrt(
+          weights(start_i + row) * weights(start_i + col)
+        );
+      }
+    }
     matrix<double> sigma_12 = subset_matrix(sigma_full, index_zero_i_na, index_zero_i_valid);
     matrix<double> sigma_11;
     if (!is_spatial) {
