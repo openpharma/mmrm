@@ -158,10 +158,17 @@ predict.mmrm_tmb <- function(
     res_raw[row.names(res), ] <- res
     return(res_raw)
   }
+  fitted_data <- object$tmb_data$data
+  fitted_weights <- fitted_data[[ncol(fitted_data)]]
+  newdata_ind <- match(row.names(newdata), row.names(fitted_data))
+  weights <- rep(1, nrow(newdata))
+  matched <- !is.na(newdata_ind)
+  weights[matched] <- fitted_weights[newdata_ind[matched]]
+
   tmb_data <- h_mmrm_tmb_data(
     formula_parts,
     newdata,
-    weights = rep(1, nrow(newdata)),
+    weights = weights,
     reml = TRUE,
     singular = "keep",
     drop_visit_levels = FALSE,
@@ -793,10 +800,17 @@ simulate.mmrm_tmb <- function(
   assert_data_frame(newdata)
   method <- match.arg(method)
 
+  fitted_data <- object$tmb_data$data
+  fitted_weights <- fitted_data[[ncol(fitted_data)]]
+  newdata_ind <- match(row.names(newdata), row.names(fitted_data))
+  weights <- rep(1, nrow(newdata))
+  matched <- !is.na(newdata_ind)
+  weights[matched] <- fitted_weights[newdata_ind[matched]]
+
   tmb_data <- h_mmrm_tmb_data(
     object$formula_parts,
     newdata,
-    weights = rep(1, nrow(newdata)),
+    weights = weights,
     reml = TRUE,
     singular = "keep",
     drop_visit_levels = FALSE,
@@ -805,6 +819,7 @@ simulate.mmrm_tmb <- function(
     xlev = component(object, "xlev"),
     contrasts = component(object, "contrasts")
   )
+  tmb_data$x_matrix <- tmb_data$x_matrix[, names(object$beta_est), drop = FALSE]
   ret <- if (method == "conditional") {
     predict_res <- h_get_prediction(
       tmb_data,
